@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Chemistry: A Concept Map — AP Chemistry Module 8</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-muted: #f4f4f5;
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-tertiary: #a1a1aa;
+      --text-quaternary: #d4d4d8;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --positive: #16a34a;
+      --warning: #ca8a04;
+      --chart-1: #2563eb;
+      --chart-2: #dc2626;
+      --chart-3: #16a34a;
+      --chart-4: #7c3aed;
+      --chart-5: #71717a;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --t-fast: 150ms;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --surface: #18181b;
+        --surface-muted: #27272a;
+        --text-primary: #fafafa;
+        --text-secondary: #a1a1aa;
+        --text-tertiary: #71717a;
+        --text-quaternary: #3f3f46;
+        --border: #27272a;
+        --accent: #3b82f6;
+        --danger: #ef4444;
+        --positive: #22c55e;
+        --warning: #eab308;
+        --chart-1: #3b82f6;
+        --chart-2: #ef4444;
+        --chart-3: #22c55e;
+        --chart-4: #a78bfa;
+        --chart-5: #a1a1aa;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    #poster-root {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .poster-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+    .poster-subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .poster-author {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-tertiary);
+      margin-bottom: 28px;
+    }
+
+    .category-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+
+    .cat-chip {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--t-fast) var(--ease-out);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+    }
+    .cat-chip:hover {
+      background: var(--surface-muted);
+      color: var(--text-primary);
+      border-color: var(--text-tertiary);
+    }
+    .cat-chip.active {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .topic-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: var(--surface);
+      transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+      cursor: pointer;
+    }
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .topic-card.hidden { display: none; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .card-formula {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .card-body ul {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+    }
+    .card-body li {
+      margin-bottom: 5px;
+    }
+    .card-body em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+    }
+
+    .flow-section {
+      margin-top: 32px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .flow-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .flow-node {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 100px;
+      font-family: var(--font-sans);
+    }
+    .flow-arrow {
+      font-size: 20px;
+      color: var(--text-quaternary);
+      font-weight: 400;
+    }
+
+    .fun-fact {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+    }
+    .fun-fact-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .fun-fact-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-quaternary);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .poster-title { font-size: 24px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .flow-diagram { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="poster-root">
+
+  <div class="poster-title">Organic Chemistry: A Concept Map</div>
+  <div class="poster-subtitle">AP Chemistry &mdash; Module 8</div>
+  <div class="poster-author">by Salvador Siucho Garofolin</div>
+
+  <div class="category-row">
+    <button class="cat-chip active" onclick="filter('all')">All topics</button>
+    <button class="cat-chip" onclick="filter('hydrocarbon')">Hydrocarbons</button>
+    <button class="cat-chip" onclick="filter('oxygen')">Oxygen-containing</button>
+    <button class="cat-chip" onclick="filter('nitrogen')">Nitrogen-containing</button>
+  </div>
+
+  <div class="cards-grid" id="cards">
+
+    <!-- Alkanes -->
+    <div class="topic-card" data-cat="hydrocarbon">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-1) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="25" y2="20" stroke="var(--chart-1)" stroke-width="3"/>
+            <line x1="25" y1="20" x2="45" y2="20" stroke="var(--chart-1)" stroke-width="3"/>
+            <line x1="45" y1="20" x2="55" y2="20" stroke="var(--chart-1)" stroke-width="3"/>
+            <text x="28" y="15" font-size="10" fill="var(--text-primary)" font-family="var(--font-sans)" font-weight="500">H</text>
+            <text x="28" y="34" font-size="10" fill="var(--text-primary)" font-family="var(--font-sans)" font-weight="500">H</text>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Alkanes</div>
+          <div class="card-formula">C<sub>n</sub>H<sub>2n+2</sub> | sp<sup>3</sup> hybridized</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Saturated hydrocarbons containing only single C&ndash;C and C&ndash;H bonds. They are the simplest organic compounds, nonpolar, and relatively unreactive. Named with the suffix <em>-ane</em>.
+        <ul>
+          <li>General formula: C<sub>n</sub>H<sub>2n+2</sub></li>
+          <li>All carbons are tetrahedral (109.5&deg; bond angles)</li>
+          <li>Undergo combustion and substitution reactions</li>
+          <li>Example: methane (CH<sub>4</sub>), ethane (C<sub>2</sub>H<sub>6</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-1) 10%, transparent); color: var(--chart-1);">saturated</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-1) 10%, transparent); color: var(--chart-1);">nonpolar</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-1) 10%, transparent); color: var(--chart-1);">sp<sup>3</sup></span>
+      </div>
+    </div>
+
+    <!-- Alkenes -->
+    <div class="topic-card" data-cat="hydrocarbon">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-2) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="20" y2="20" stroke="var(--chart-2)" stroke-width="3"/>
+            <line x1="20" y1="15" x2="35" y2="15" stroke="var(--chart-2)" stroke-width="2.5"/>
+            <line x1="20" y1="25" x2="35" y2="25" stroke="var(--chart-2)" stroke-width="2.5"/>
+            <line x1="35" y1="20" x2="55" y2="20" stroke="var(--chart-2)" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Alkenes</div>
+          <div class="card-formula">C<sub>n</sub>H<sub>2n</sub> | sp<sup>2</sup> hybridized</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Unsaturated hydrocarbons containing at least one carbon&ndash;carbon double bond (C=C). The double bond restricts rotation, leading to cis/trans (E/Z) isomerism. Named with the suffix <em>-ene</em>.
+        <ul>
+          <li>General formula: C<sub>n</sub>H<sub>2n</sub></li>
+          <li>Trigonal planar geometry (120&deg; bond angles)</li>
+          <li>Undergo addition reactions (hydrogenation, halogenation, hydration)</li>
+          <li>Example: ethene (C<sub>2</sub>H<sub>4</sub>), propene (C<sub>3</sub>H<sub>6</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 10%, transparent); color: var(--chart-2);">unsaturated</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 10%, transparent); color: var(--chart-2);">double bond</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 10%, transparent); color: var(--chart-2);">sp<sup>2</sup></span>
+      </div>
+    </div>
+
+    <!-- Alkynes -->
+    <div class="topic-card" data-cat="hydrocarbon">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-3) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="18" y2="20" stroke="var(--chart-3)" stroke-width="3"/>
+            <line x1="18" y1="13" x2="32" y2="13" stroke="var(--chart-3)" stroke-width="2"/>
+            <line x1="18" y1="20" x2="32" y2="20" stroke="var(--chart-3)" stroke-width="2"/>
+            <line x1="18" y1="27" x2="32" y2="27" stroke="var(--chart-3)" stroke-width="2"/>
+            <line x1="32" y1="20" x2="55" y2="20" stroke="var(--chart-3)" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Alkynes</div>
+          <div class="card-formula">C<sub>n</sub>H<sub>2n-2</sub> | sp hybridized</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Unsaturated hydrocarbons containing at least one carbon&ndash;carbon triple bond (C&equiv;C). They are more reactive than alkenes due to the high electron density of the triple bond. Named with the suffix <em>-yne</em>.
+        <ul>
+          <li>General formula: C<sub>n</sub>H<sub>2n-2</sub></li>
+          <li>Linear geometry (180&deg; bond angles)</li>
+          <li>Terminal alkynes have acidic hydrogen (pK<sub>a</sub> &asymp; 25)</li>
+          <li>Example: ethyne/acetylene (C<sub>2</sub>H<sub>2</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 10%, transparent); color: var(--chart-3);">triple bond</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 10%, transparent); color: var(--chart-3);">linear</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 10%, transparent); color: var(--chart-3);">sp</span>
+      </div>
+    </div>
+
+    <!-- Aromatic Hydrocarbons -->
+    <div class="topic-card" data-cat="hydrocarbon">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-4) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 50">
+            <polygon points="30,5 52,18 52,42 30,55 8,42 8,18" fill="none" stroke="var(--chart-4)" stroke-width="2"/>
+            <circle cx="30" cy="30" r="10" fill="none" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="3,2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Aromatic Hydrocarbons</div>
+          <div class="card-formula">Arene | C<sub>6</sub>H<sub>6</sub> (benzene)</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Cyclic, planar hydrocarbons with delocalized &pi; electrons following H&uuml;ckel's rule (4n+2 &pi; electrons). Benzene is the simplest example. Aromaticity provides exceptional stability.
+        <ul>
+          <li>All ring atoms are sp<sup>2</sup> hybridized</li>
+          <li>Resonance-stabilized; bond lengths are intermediate between single and double</li>
+          <li>Undergo electrophilic aromatic substitution (EAS)</li>
+          <li>Substituents: &ndash;OH (phenol), &ndash;CH<sub>3</sub> (toluene), &ndash;NH<sub>2</sub> (aniline)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4);">aromatic</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4);">resonance</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4);">planar</span>
+      </div>
+    </div>
+
+    <!-- Alcohols -->
+    <div class="topic-card" data-cat="oxygen">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-1) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="25" y2="20" stroke="var(--chart-1)" stroke-width="3"/>
+            <line x1="25" y1="20" x2="35" y2="10" stroke="var(--chart-1)" stroke-width="3"/>
+            <circle cx="38" cy="7" r="4" fill="var(--danger)"/>
+            <text x="42" y="10" font-size="8" fill="var(--text-primary)" font-family="var(--font-sans)" font-weight="500">H</text>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Alcohols</div>
+          <div class="card-formula">R&ndash;OH | -ol suffix</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Organic compounds containing a hydroxyl (&ndash;OH) group bonded to a saturated carbon. They are polar, can hydrogen bond, and have higher boiling points than analogous hydrocarbons.
+        <ul>
+          <li>Classified as primary (1&deg;), secondary (2&deg;), or tertiary (3&deg;)</li>
+          <li>Undergo oxidation: 1&deg; &rarr; aldehyde &rarr; carboxylic acid; 2&deg; &rarr; ketone</li>
+          <li>Can dehydrate to form alkenes (elimination)</li>
+          <li>Example: ethanol (CH<sub>3</sub>CH<sub>2</sub>OH), methanol (CH<sub>3</sub>OH)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-1) 10%, transparent); color: var(--chart-1);">polar</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-1) 10%, transparent); color: var(--chart-1);">H-bonding</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-1) 10%, transparent); color: var(--chart-1);">&ndash;OH</span>
+      </div>
+    </div>
+
+    <!-- Ethers -->
+    <div class="topic-card" data-cat="oxygen">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-2) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="22" y2="20" stroke="var(--chart-2)" stroke-width="3"/>
+            <line x1="22" y1="20" x2="28" y2="14" stroke="var(--chart-2)" stroke-width="2"/>
+            <line x1="22" y1="20" x2="28" y2="26" stroke="var(--chart-2)" stroke-width="2"/>
+            <line x1="28" y1="20" x2="55" y2="20" stroke="var(--chart-2)" stroke-width="3"/>
+            <circle cx="25" cy="20" r="3" fill="var(--danger)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Ethers</div>
+          <div class="card-formula">R&ndash;O&ndash;R' | -oxy- / -ether</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Compounds with an oxygen atom bonded to two alkyl or aryl groups. They are relatively inert, making them excellent solvents. Unlike alcohols, they cannot hydrogen bond with themselves.
+        <ul>
+          <li>Polar but lack O&ndash;H bond (no H-bonding between molecules)</li>
+          <li>Lower boiling points than alcohols of similar MW</li>
+          <li>Crown ethers can complex metal cations</li>
+          <li>Example: diethyl ether (CH<sub>3</sub>CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 10%, transparent); color: var(--chart-2);">solvent</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 10%, transparent); color: var(--chart-2);">inert</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-2) 10%, transparent); color: var(--chart-2);">R&ndash;O&ndash;R'</span>
+      </div>
+    </div>
+
+    <!-- Aldehydes and Ketones -->
+    <div class="topic-card" data-cat="oxygen">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-3) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="22" y2="20" stroke="var(--chart-3)" stroke-width="3"/>
+            <line x1="22" y1="20" x2="32" y2="10" stroke="var(--chart-3)" stroke-width="2"/>
+            <line x1="22" y1="20" x2="32" y2="30" stroke="var(--chart-3)" stroke-width="2"/>
+            <line x1="32" y1="20" x2="55" y2="20" stroke="var(--chart-3)" stroke-width="3"/>
+            <circle cx="27" cy="20" r="3" fill="var(--danger)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Aldehydes &amp; Ketones</div>
+          <div class="card-formula">R&ndash;CHO &amp; R&ndash;CO&ndash;R' | -al / -one</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Compounds containing a carbonyl group (C=O). In aldehydes, the carbonyl carbon is bonded to at least one hydrogen; in ketones, it is bonded to two carbons.
+        <ul>
+          <li>Carbonyl carbon is sp<sup>2</sup> hybridized (trigonal planar, ~120&deg;)</li>
+          <li>Polar; dipole moment ~2.3&ndash;2.7 D</li>
+          <li>Undergo nucleophilic addition (Grignard, reduction, oxidation)</li>
+          <li>Aldehydes oxidize to carboxylic acids; ketones resist oxidation</li>
+          <li>Example: formaldehyde (HCHO), acetone (CH<sub>3</sub>COCH<sub>3</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 10%, transparent); color: var(--chart-3);">carbonyl</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 10%, transparent); color: var(--chart-3);">C=O</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-3) 10%, transparent); color: var(--chart-3);">nucleophilic</span>
+      </div>
+    </div>
+
+    <!-- Carboxylic Acids -->
+    <div class="topic-card" data-cat="oxygen">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-4) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="22" y2="20" stroke="var(--chart-4)" stroke-width="3"/>
+            <line x1="22" y1="20" x2="30" y2="12" stroke="var(--chart-4)" stroke-width="2"/>
+            <line x1="22" y1="20" x2="30" y2="28" stroke="var(--chart-4)" stroke-width="2"/>
+            <line x1="30" y1="20" x2="38" y2="12" stroke="var(--danger)" stroke-width="2"/>
+            <line x1="30" y1="20" x2="38" y2="28" stroke="var(--danger)" stroke-width="2"/>
+            <circle cx="33" cy="20" r="3" fill="var(--danger)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Carboxylic Acids</div>
+          <div class="card-formula">R&ndash;COOH | -oic acid</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Organic acids containing a carboxyl group (&ndash;COOH). They are weak acids (pK<sub>a</sub> ~4&ndash;5) due to resonance stabilization of the conjugate base (carboxylate ion).
+        <ul>
+          <li>Form dimers via strong hydrogen bonding</li>
+          <li>Higher boiling points than alcohols of similar MW</li>
+          <li>React with bases to form salts and water (neutralization)</li>
+          <li>Can be reduced to primary alcohols (LiAlH<sub>4</sub>)</li>
+          <li>Example: acetic acid (CH<sub>3</sub>COOH), formic acid (HCOOH)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4);">acidic</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4);">&ndash;COOH</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-4) 10%, transparent); color: var(--chart-4);">dimer</span>
+      </div>
+    </div>
+
+    <!-- Esters -->
+    <div class="topic-card" data-cat="oxygen">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--chart-5) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="20" y2="20" stroke="var(--chart-5)" stroke-width="3"/>
+            <line x1="20" y1="20" x2="28" y2="12" stroke="var(--chart-5)" stroke-width="2"/>
+            <line x1="20" y1="20" x2="28" y2="28" stroke="var(--chart-5)" stroke-width="2"/>
+            <line x1="28" y1="20" x2="36" y2="12" stroke="var(--danger)" stroke-width="2"/>
+            <line x1="28" y1="20" x2="36" y2="28" stroke="var(--danger)" stroke-width="2"/>
+            <line x1="36" y1="20" x2="55" y2="20" stroke="var(--chart-5)" stroke-width="3"/>
+            <circle cx="32" cy="20" r="3" fill="var(--danger)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Esters</div>
+          <div class="card-formula">R&ndash;COO&ndash;R' | -oate / -ate</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Derivatives of carboxylic acids where the &ndash;OH is replaced by an &ndash;OR' group. They are responsible for many pleasant fruity and floral fragrances.
+        <ul>
+          <li>Formed by Fischer esterification (carboxylic acid + alcohol)</li>
+          <li>Undergo hydrolysis (acidic or basic/saponification)</li>
+          <li>Less polar than carboxylic acids; cannot H-bond with themselves</li>
+          <li>Example: ethyl acetate (CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-5) 10%, transparent); color: var(--chart-5);">fragrant</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-5) 10%, transparent); color: var(--chart-5);">&ndash;COOR'</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--chart-5) 10%, transparent); color: var(--chart-5);">saponification</span>
+      </div>
+    </div>
+
+    <!-- Amines -->
+    <div class="topic-card" data-cat="nitrogen">
+      <div class="card-header">
+        <div class="card-icon" style="background: color-mix(in srgb, var(--accent) 12%, transparent);">
+          <svg width="24" height="24" viewBox="0 0 60 40">
+            <line x1="5" y1="20" x2="25" y2="20" stroke="var(--accent)" stroke-width="3"/>
+            <line x1="25" y1="20" x2="32" y2="12" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="25" y1="20" x2="32" y2="28" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="35" cy="10" r="3" fill="var(--accent)"/>
+            <circle cx="35" cy="30" r="3" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Amines</div>
+          <div class="card-formula">R&ndash;NH<sub>2</sub> | -amine suffix</div>
+        </div>
+      </div>
+      <div class="card-body">
+        Organic derivatives of ammonia (NH<sub>3</sub>) where one or more hydrogen atoms are replaced by alkyl or aryl groups. They are weak bases and important in biological systems.
+        <ul>
+          <li>Classified as primary (1&deg;), secondary (2&deg;), or tertiary (3&deg;)</li>
+          <li>Nitrogen is sp<sup>3</sup> hybridized (trigonal pyramidal, ~107&deg;)</li>
+          <li>Can act as nucleophiles and ligands</li>
+          <li>Aromatic amines (aniline) are weaker bases than aliphatic amines</li>
+          <li>Example: methylamine (CH<sub>3</sub>NH<sub>2</sub>), aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>)</li>
+        </ul>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);">basic</span>
+        <span class="tag" style="background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);">&ndash;NH<sub>2</sub></span>
+        <span class="tag" style="background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);">nucleophile</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Reaction Flow Diagram -->
+  <div class="flow-section">
+    <div class="flow-title">Organic Chemistry Reaction Pathways</div>
+    <div class="flow-diagram">
+      <div class="flow-node" style="background: color-mix(in srgb, var(--chart-1) 12%, transparent); color: var(--chart-1);">Alkane</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node" style="background: color-mix(in srgb, var(--chart-2) 12%, transparent); color: var(--chart-2);">Alkene</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node" style="background: color-mix(in srgb, var(--chart-1) 12%, transparent); color: var(--chart-1);">Alcohol</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node" style="background: color-mix(in srgb, var(--chart-3) 12%, transparent); color: var(--chart-3);">Aldehyde</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node" style="background: color-mix(in srgb, var(--chart-4) 12%, transparent); color: var(--chart-4);">Carboxylic Acid</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-node" style="background: color-mix(in srgb, var(--chart-5) 12%, transparent); color: var(--chart-5);">Ester</div>
+    </div>
+    <div style="text-align: center; margin-top: 14px; font-size: 13px; color: var(--text-tertiary);">
+      Oxidation increases functional group complexity along the chain
+    </div>
+  </div>
+
+  <!-- Fun Facts -->
+  <div class="fun-fact">
+    <div class="fun-fact-title">Did you know?</div>
+    <div class="fun-fact-text">
+      The word &ldquo;organic&rdquo; originally meant compounds derived from living organisms. It wasn&rsquo;t until Friedrich W&ouml;hler synthesized urea in 1828 that chemists realized organic compounds could be made in the lab without a &ldquo;vital force.&rdquo; Today, over 10 million organic compounds are known &mdash; far more than all inorganic compounds combined! Carbon&rsquo;s ability to form four stable covalent bonds and create long chains (catenation) makes it the backbone of life itself.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    AP Chemistry Module 8 Project &mdash; Salvador Siucho Garofolin &mdash; Interactive Concept Map Poster
+  </div>
+
+</div>
+
+<script>
+  function filter(cat) {
+    const cards = document.querySelectorAll('.topic-card');
+    const chips = document.querySelectorAll('.cat-chip');
+
+    chips.forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
